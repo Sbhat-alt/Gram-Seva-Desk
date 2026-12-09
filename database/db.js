@@ -4,8 +4,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
-const DEFAULT_DB_PATH = path.join(__dirname, 'gram_panchayat.db');
 const SCHEMA_PATH = path.join(__dirname, 'schema.sql');
+
+function resolveDbPath(customPath) {
+    if (customPath) return customPath;
+    if (process.env.DB_PATH) return process.env.DB_PATH;
+    if (process.env.DATA_DIR) return path.join(process.env.DATA_DIR, 'gram_panchayat.db');
+    return path.join(__dirname, 'gram_panchayat.db');
+}
 
 function ensureColumns(db, tableName, columnDefs) {
     const existing = new Set(
@@ -18,7 +24,14 @@ function ensureColumns(db, tableName, columnDefs) {
     }
 }
 
-function initDatabase(dbPath = DEFAULT_DB_PATH) {
+function initDatabase(customPath) {
+    const dbPath = resolveDbPath(customPath);
+    if (dbPath !== ':memory:') {
+        const dir = path.dirname(dbPath);
+        if (!fs.existsSync(dir)) {
+            fs.mkdirSync(dir, { recursive: true });
+        }
+    }
     const db = new DatabaseSync(dbPath);
     db.exec('PRAGMA foreign_keys = ON;');
     const schemaSql = fs.readFileSync(SCHEMA_PATH, 'utf8');

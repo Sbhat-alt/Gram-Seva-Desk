@@ -68,6 +68,11 @@ async function runTests() {
         const otherCitizenJar = new CookieJar();
         const adminJar = new CookieJar();
 
+        // 0. Health check endpoint returns 200 OK JSON
+        const healthRes = await request(baseUrl, guestJar, '/healthz');
+        assert.equal(healthRes.status, 200);
+        assert.match(healthRes.text, /"status":"ok"/);
+
         // 1. Landing page starts at 0 users/complaints, dark mode toggle & real Gram Panchayat photos
         const homeRes = await request(baseUrl, guestJar, '/');
         assert.equal(homeRes.status, 200);

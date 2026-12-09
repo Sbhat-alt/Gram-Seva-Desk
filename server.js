@@ -56,6 +56,13 @@ function createPortalServer({ dbPath, uploadsDir = UPLOADS_DIR } = {}) {
             const urlObj = new URL(req.url || '/', `http://${host}`);
             const pathname = urlObj.pathname;
 
+            // Health check endpoint for cloud platforms (Render, Railway, Fly, Docker)
+            if (pathname === '/healthz' || pathname === '/health') {
+                res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+                res.end(JSON.stringify({ status: 'ok' }));
+                return;
+            }
+
             // Static assets and uploaded images
             if (pathname.startsWith('/assets/')) {
                 const ok = serveStaticFile(res, ASSETS_DIR, pathname.slice('/assets/'.length));
@@ -66,7 +73,7 @@ function createPortalServer({ dbPath, uploadsDir = UPLOADS_DIR } = {}) {
                 if (ok) return;
             }
 
-            getSession(req, res);
+            getSession(req, res, db);
 
             if (await handlePublicRoutes(req, res, urlObj, db)) return;
             if (await handleCitizenRoutes(req, res, urlObj, db, uploadsDir)) return;
@@ -106,10 +113,18 @@ function createPortalServer({ dbPath, uploadsDir = UPLOADS_DIR } = {}) {
 
 if (require.main === module) {
     const PORT = Number(process.env.PORT || 3000);
+    const HOST = process.env.HOST || '0.0.0.0';
     const { server } = createPortalServer();
-    server.listen(PORT, '127.0.0.1', () => {
-        console.log(`Gram Panchayat Digital Complaint Portal running at http://localhost:${PORT}/`);
+
+    server.listen(PORT, HOST, () => {
+        console.log(`Gram Panchayat Digital Complaint Portal listening on http://${HOST}:${PORT}/`);
     });
+
+    const shutdown = () => {
+        server.close(() => process.exit(0));
+    };
+    process.on('SIGTERM', shutdown);
+    process.on('SIGINT', shutdown);
 }
 
 module.exports = { createPortalServer };

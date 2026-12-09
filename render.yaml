@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: gram-panchayat-complaint-portal
+    runtime: node
+    plan: free
+    buildCommand: "node -v"
+    startCommand: "npm start"
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0

@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "description": "Digital Complaint Portal for Gram Panchayat built with Node.js, SQLite, HTML, CSS, and JavaScript",
   "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
-    "start": "node --no-warnings server.js",
-    "test": "node --no-warnings test/e2e.test.js"
+    "start": "node --experimental-sqlite --no-warnings server.js",
+    "test": "node --experimental-sqlite --no-warnings test/e2e.test.js"
   }
 }

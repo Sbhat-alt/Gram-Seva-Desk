@@ -33,3 +33,24 @@ Then open **`http://localhost:3000/`** in your browser.
 ```powershell
 npm test
 ```
+
+---
+
+## Deploying to Cloud Platforms (Render, Railway, Fly.io, Docker)
+
+This is a stateful **Node.js (>= 22.5 / 24) + SQLite** web service, so deploy it as a **Node Web Service** or **Docker** container (not a static site host like GitHub Pages):
+
+- **Render (Blueprint or Web Service):**
+  - Includes [render.yaml](render.yaml), `.node-version`, and `/healthz` health check.
+  - Build Command: `node -v` (or leave empty)
+  - Start Command: `npm start`
+  - Environment Variable: `NODE_VERSION=24` *(set automatically by `render.yaml`)*
+  - *(Optional for persistent data across redeploys on paid plans: mount a disk e.g. `/var/data` and set `DATA_DIR=/var/data`.)*
+- **Railway / Koyeb / Heroku:**
+  - Uses `package.json` (`engines.node >= 22.5.0`, `start: node --experimental-sqlite --no-warnings server.js`), `.nvmrc`, and binds to `0.0.0.0:$PORT`.
+- **Docker:**
+  ```bash
+  docker build -t gp-portal .
+  docker run -p 3000:3000 gp-portal
+  ```
+

@@ -8,7 +8,8 @@ const querystring = require('node:querystring');
 const APP_NAME = 'National Gram Panchayat Grievance Portal';
 const PORTAL_SUBTITLE = 'Unified Digital Complaint & Citizen Redressal Portal';
 const MAX_UPLOAD_SIZE = 3 * 1024 * 1024; // 3 MB
-const UPLOADS_DIR = path.join(__dirname, '..', 'uploads');
+const UPLOADS_DIR = process.env.UPLOADS_DIR
+    || (process.env.DATA_DIR ? path.join(process.env.DATA_DIR, 'uploads') : path.join(__dirname, '..', 'uploads'));
 
 const CATEGORIES = [
     'Water Supply',

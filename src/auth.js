@@ -3,7 +3,7 @@
 const crypto = require('node:crypto');
 
 const SESSION_COOKIE = 'gp_session';
-const sessions = new Map();
+const memorySessions = new Map();
 
 function hashPassword(password) {
     const salt = crypto.randomBytes(16).toString('hex');
@@ -61,13 +61,64 @@ function buildSessionUser(user) {
     };
 }
 
-function getSession(req, res) {
+function readStoredSession(db, sid) {
+    if (!sid) return null;
+    if (db) {
+        try {
+            const row = db.prepare('SELECT data FROM sessions WHERE id = ? LIMIT 1').get(sid);
+            if (row && row.data) {
+                const parsed = JSON.parse(row.data);
+                return { id: sid, ...parsed };
+            }
+        } catch {
+            return null;
+        }
+        return null;
+    }
+    return memorySessions.get(sid) || null;
+}
+
+function writeStoredSession(db, sess) {
+    if (!sess || !sess.id) return;
+    const payload = {
+        user: sess.user || null,
+        csrfToken: sess.csrfToken,
+        flash: sess.flash || null,
+    };
+    if (db) {
+        db.prepare(
+            `INSERT INTO sessions (id, data, updated_at)
+             VALUES (?, ?, datetime('now', 'localtime'))
+             ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`
+        ).run(sess.id, JSON.stringify(payload));
+        return;
+    }
+    memorySessions.set(sess.id, sess);
+}
+
+function deleteStoredSession(db, sid) {
+    if (!sid) return;
+    if (db) {
+        db.prepare('DELETE FROM sessions WHERE id = ?').run(sid);
+        return;
+    }
+    memorySessions.delete(sid);
+}
+
+function persistSession(req) {
+    if (req && req.session) {
+        writeStoredSession(req._db || null, req.session);
+    }
+}
+
+function getSession(req, res, db = null) {
+    req._db = db;
     const cookies = parseCookies(req);
     const sid = cookies[SESSION_COOKIE];
-    if (sid && sessions.has(sid)) {
-        const sess = sessions.get(sid);
-        req.session = sess;
-        return sess;
+    const existing = readStoredSession(db, sid);
+    if (existing) {
+        req.session = existing;
+        return existing;
     }
 
     const newSid = crypto.randomBytes(24).toString('hex');
@@ -77,7 +128,7 @@ function getSession(req, res) {
         csrfToken: crypto.randomBytes(32).toString('hex'),
         flash: null,
     };
-    sessions.set(newSid, sess);
+    writeStoredSession(db, sess);
     if (res) {
         res.setHeader(
             'Set-Cookie',
@@ -89,9 +140,10 @@ function getSession(req, res) {
 }
 
 function loginUser(req, res, user) {
+    const db = req._db || null;
     const oldFlash = req.session ? req.session.flash : null;
-    if (req.session && sessions.has(req.session.id)) {
-        sessions.delete(req.session.id);
+    if (req.session && req.session.id) {
+        deleteStoredSession(db, req.session.id);
     }
     const newSid = crypto.randomBytes(24).toString('hex');
     const sess = {
@@ -100,7 +152,7 @@ function loginUser(req, res, user) {
         csrfToken: crypto.randomBytes(32).toString('hex'),
         flash: oldFlash,
     };
-    sessions.set(newSid, sess);
+    writeStoredSession(db, sess);
     req.session = sess;
     res.setHeader(
         'Set-Cookie',
@@ -119,12 +171,14 @@ function refreshSessionUser(db, req) {
         .get(req.session.user.id);
     if (row) {
         req.session.user = buildSessionUser(row);
+        persistSession(req);
     }
 }
 
 function logoutUser(req, res) {
-    if (req.session && sessions.has(req.session.id)) {
-        sessions.delete(req.session.id);
+    const db = req._db || null;
+    if (req.session && req.session.id) {
+        deleteStoredSession(db, req.session.id);
     }
     const newSid = crypto.randomBytes(24).toString('hex');
     const sess = {
@@ -133,7 +187,7 @@ function logoutUser(req, res) {
         csrfToken: crypto.randomBytes(32).toString('hex'),
         flash: null,
     };
-    sessions.set(newSid, sess);
+    writeStoredSession(db, sess);
     req.session = sess;
     res.setHeader(
         'Set-Cookie',
@@ -144,12 +198,14 @@ function logoutUser(req, res) {
 function setFlash(req, type, message) {
     if (!req.session) return;
     req.session.flash = { type, message };
+    persistSession(req);
 }
 
 function consumeFlash(req) {
     if (!req.session || !req.session.flash) return null;
     const flash = req.session.flash;
     req.session.flash = null;
+    persistSession(req);
     return flash;
 }
 

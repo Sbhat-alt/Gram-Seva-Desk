@@ -1,0 +1,10 @@
+{
+  "name": "gram-panchayat-complaint-portal",
+  "version": "1.0.0",
+  "description": "Digital Complaint Portal for Gram Panchayat built with Node.js, SQLite, HTML, CSS, and JavaScript",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "test": "node --no-warnings test/e2e.test.js"
+  }
+}

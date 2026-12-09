@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" fill="none">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <linearGradient id="hillGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Card Frame -->
+  <rect width="640" height="420" rx="20" fill="url(#skyGrad)"/>
+
+  <!-- Sun & Clouds -->
+  <circle cx="520" cy="78" r="36" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+  <ellipse cx="145" cy="76" rx="46" ry="18" fill="#FFFFFF" fill-opacity="0.9"/>
+  <ellipse cx="175" cy="72" rx="32" ry="15" fill="#FFFFFF" fill-opacity="0.9"/>
+  <ellipse cx="340" cy="58" rx="40" ry="15" fill="#FFFFFF" fill-opacity="0.85"/>
+
+  <!-- Distant Green Hills -->
+  <path d="M0 280 Q140 205 290 265 T640 250 L640 420 L0 420 Z" fill="url(#hillGrad)" fill-opacity="0.35"/>
+  <path d="M0 305 Q200 245 410 295 T640 285 L640 420 L0 420 Z" fill="#22C55E" fill-opacity="0.28"/>
+
+  <!-- Paved Village Road -->
+  <path d="M0 355 Q260 330 640 358 L640 420 L0 420 Z" fill="#334155"/>
+  <path d="M24 387 H96 M140 385 H215 M260 384 H335 M382 385 H455 M500 387 H580" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 0"/>
+
+  <!-- Gram Panchayat Bhavan (Center Building) -->
+  <rect x="200" y="190" width="230" height="142" rx="6" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3"/>
+  <!-- Roof & National Flag -->
+  <path d="M186 192 L315 135 L444 192 Z" fill="#1E40AF"/>
+  <rect x="200" y="192" width="230" height="10" fill="#FF9933"/>
+  <!-- Flagpole -->
+  <line x1="315" y1="84" x2="315" y2="136" stroke="#0F172A" stroke-width="3"/>
+  <rect x="317" y="86" width="38" height="8" fill="#FF9933"/>
+  <rect x="317" y="94" width="38" height="8" fill="#FFFFFF"/>
+  <rect x="317" y="102" width="38" height="8" fill="#138808"/>
+  <circle cx="336" cy="98" r="2.8" stroke="#1E40AF" stroke-width="1.2"/>
+
+  <!-- Building Columns & Entrance -->
+  <rect x="220" y="216" width="16" height="108" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="394" y="216" width="16" height="108" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="288" y="252" width="54" height="80" rx="4" fill="#1E3A8A"/>
+  <rect x="295" y="260" width="40" height="72" rx="2" fill="#3B82F6"/>
+  <!-- Windows -->
+  <rect x="248" y="246" width="28" height="32" rx="3" fill="#BFDBFE" stroke="#1E40AF" stroke-width="1.5"/>
+  <rect x="354" y="246" width="28" height="32" rx="3" fill="#BFDBFE" stroke="#1E40AF" stroke-width="1.5"/>
+  <!-- Signboard -->
+  <rect x="245" y="212" width="140" height="22" rx="4" fill="#0F295E"/>
+  <text x="315" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">GRAM PANCHAYAT</text>
+
+  <!-- Overhead Water Tank (Left) -->
+  <rect x="74" y="222" width="6" height="114" fill="#64748B"/>
+  <rect x="114" y="222" width="6" height="114" fill="#64748B"/>
+  <line x1="77" y1="265" x2="117" y2="295" stroke="#64748B" stroke-width="3"/>
+  <line x1="117" y1="265" x2="77" y2="295" stroke="#64748B" stroke-width="3"/>
+  <rect x="64" y="176" width="66" height="48" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+  <rect x="64" y="196" width="66" height="10" fill="#38BDF8"/>
+
+  <!-- Solar Streetlights -->
+  <line x1="168" y1="205" x2="168" y2="342" stroke="#334155" stroke-width="4"/>
+  <path d="M168 205 L186 198" stroke="#334155" stroke-width="3"/>
+  <rect x="180" y="195" width="16" height="6" rx="2" fill="#FACC15"/>
+  <rect x="157" y="192" width="20" height="8" rx="1" fill="#1E40AF"/>
+
+  <line x1="472" y1="205" x2="472" y2="342" stroke="#334155" stroke-width="4"/>
+  <path d="M472 205 L454 198" stroke="#334155" stroke-width="3"/>
+  <rect x="444" y="195" width="16" height="6" rx="2" fill="#FACC15"/>
+  <rect x="463" y="192" width="20" height="8" rx="1" fill="#1E40AF"/>
+
+  <!-- Village Trees (Right) -->
+  <rect x="546" y="276" width="12" height="62" rx="3" fill="#78350F"/>
+  <circle cx="552" cy="252" r="34" fill="#16A34A"/>
+  <circle cx="530" cy="264" r="24" fill="#22C55E"/>
+  <circle cx="574" cy="266" r="22" fill="#15803D"/>
+
+  <!-- Cleanliness / Citizen Checkmark Badge -->
+  <rect x="462" y="278" width="150" height="54" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <circle cx="486" cy="305" r="14" fill="#DCFCE7"/>
+  <path d="M480 305 L484 310 L493 299" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="508" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F295E">Digital Grievance</text>
+  <text x="508" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#15803D">Tracked &amp; Resolved</text>
+</svg>

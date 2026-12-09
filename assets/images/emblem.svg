@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" fill="none">
+  <circle cx="40" cy="40" r="37" fill="#0F295E" stroke="#FF9933" stroke-width="3"/>
+  <circle cx="40" cy="40" r="32" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.45"/>
+  <circle cx="40" cy="40" r="28" fill="none" stroke="#16A34A" stroke-width="1.5"/>
+  <!-- Panchayat Bhavan Roof & Pillars -->
+  <path d="M20 35L40 20L60 35H20Z" fill="#FFFFFF"/>
+  <rect x="24" y="37" width="5" height="16" rx="1" fill="#FFFFFF"/>
+  <rect x="33" y="37" width="5" height="16" rx="1" fill="#FFFFFF"/>
+  <rect x="42" y="37" width="5" height="16" rx="1" fill="#FFFFFF"/>
+  <rect x="51" y="37" width="5" height="16" rx="1" fill="#FFFFFF"/>
+  <!-- Base Steps -->
+  <rect x="19" y="54" width="42" height="3.5" rx="1.5" fill="#FF9933"/>
+  <rect x="16" y="58.5" width="48" height="3.5" rx="1.5" fill="#22C55E"/>
+  <!-- Chakra / Emblem Accent -->
+  <circle cx="40" cy="29" r="3.2" fill="#1E40AF" stroke="#FF9933" stroke-width="1.2"/>
+</svg>
